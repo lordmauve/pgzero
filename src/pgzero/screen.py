@@ -1,5 +1,8 @@
+import difflib
+
 import pygame
 import pygame.draw
+from pygame.colordict import THECOLORS
 
 from . import ptext
 from .rect import RECT_CLASSES, ZRect
@@ -21,7 +24,17 @@ def round_pos(pos):
 def make_color(arg):
     if isinstance(arg, tuple):
         return arg
-    return tuple(pygame.Color(arg))
+    try:
+        return tuple(pygame.Color(arg))
+    except ValueError as e:
+        if not isinstance(arg, str):
+            raise
+        matches = difflib.get_close_matches(arg.lower(), THECOLORS, n=1)
+        if not matches:
+            raise
+        raise ValueError(
+            "{} {!r}. Did you mean {!r}?".format(e, arg, matches[0])
+        ) from None
 
 
 class SurfacePainter:
