@@ -103,6 +103,21 @@ class ActorTest(unittest.TestCase):
         self.assertEqual(a.width, 92)
         self.assertEqual(a.height, 66)
 
+    def test_initial_angle_with_anchor(self):
+        a = Actor('alien', pos=(100, 120), anchor=('left', 'bottom'), angle=90)
+        self.assertEqual(a.angle, 90)
+        self.assertEqual(a.pos, (100, 120))
+        self.assertEqual(a.topleft, (8, 54))
+
+    def test_initial_angle_with_relative_position(self):
+        a = Actor('alien', bottomright=(120, 100), angle=90)
+        self.assertEqual(a.size, (92, 66))
+        self.assertEqual(a.bottomright, (120, 100))
+
+    def test_initial_opacity(self):
+        self.assertEqual(Actor('alien', opacity=0.5).opacity, 0.5)
+        self.assertEqual(Actor('alien', opacity=-1).opacity, 0.0)
+
     def test_rotation(self):
         """An actor's pos must not drift with continued small rotation."""
         a = Actor('alien', pos=(100.0, 100.0))

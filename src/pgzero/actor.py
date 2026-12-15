@@ -121,7 +121,8 @@ class Actor:
             last = new_surf
         return self._surface_cache[-1]
 
-    def __init__(self, image, pos=POS_TOPLEFT, anchor=ANCHOR_CENTER, **kwargs):
+    def __init__(self, image, pos=POS_TOPLEFT, anchor=ANCHOR_CENTER, *,
+                 angle=0.0, opacity=1.0, **kwargs):
         self._handle_unexpected_kwargs(kwargs)
 
         self._surface_cache = []
@@ -130,6 +131,11 @@ class Actor:
         # We'll move it to the right place and resize it later
 
         self.image = image
+        if opacity != 1.0:
+            self.opacity = opacity
+        # Position the actor using the dimensions of the rotated image.
+        if angle != 0.0:
+            self.angle = angle
         self._init_position(pos, anchor, **kwargs)
 
     def __getattr__(self, attr):

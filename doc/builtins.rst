@@ -568,6 +568,13 @@ The centre of rotation is the Actor's :ref:`anchor point <anchor>`.
 
 Note that this will change the ``width`` and ``height`` of the Actor.
 
+.. versionchanged:: 1.3
+
+    You can set the initial rotation with the ``angle`` keyword. This puts
+    the top left corner of the rotated sprite at (10, 20)::
+
+        ship = Actor('ship', angle=90, topleft=(10, 20))
+
 For example, to make an asteroid sprite spinning slowly anticlockwise in
 space::
 
@@ -644,8 +651,7 @@ is.
 
 To make an actor that is half-transparent (like a ghost), you could write::
 
-    ghost = Actor('ghost')
-    ghost.opacity = 0.5
+    ghost = Actor('ghost', opacity=0.5)
 
 This diagram shows the scale; the grey checkerboard is used to give the sense
 of transparency:
