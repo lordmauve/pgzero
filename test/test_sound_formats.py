@@ -6,13 +6,14 @@ pygame.init()
 
 
 class SoundFormatsTest(TestCase):
-    """Test that sound formats we cannot open show an appropriate message."""
+    """Check sound discovery, playback duration and unsupported format errors."""
     @classmethod
     def setUpClass(self):
         set_root(__file__)
 
     def assert_loadable(self, name):
         s = sounds.load(name)
+        self.assertIn(name, dir(sounds))
         duration = s.get_length()
 
         assert 0.88 < duration < 0.95, \
@@ -33,6 +34,9 @@ class SoundFormatsTest(TestCase):
 
     def test_load_8k16bitpcm(self):
         self.assert_loadable('wav8k16bitpcm')
+
+    def test_load_8k32bitpcm(self):
+        self.assert_loadable('wav8k32bitpcm')
 
     def test_load_8k8bitpcm(self):
         self.assert_loadable('wav8k8bitpcm')
@@ -59,3 +63,9 @@ class SoundFormatsTest(TestCase):
     def test_load_vorbis2(self):
         """Load OGG Vorbis with .oga extension."""
         self.assert_loadable('vorbis2')
+
+    def test_load_mp3(self):
+        self.assert_loadable('tone_mp3')
+
+    def test_load_flac(self):
+        self.assert_loadable('tone_flac')

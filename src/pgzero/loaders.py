@@ -187,7 +187,7 @@ class UnsupportedFormat(Exception):
 
 
 class SoundLoader(ResourceLoader):
-    EXTNS = ['wav', 'ogg', 'oga']
+    EXTNS = ['wav', 'ogg', 'oga', 'mp3', 'flac']
     TYPE = 'sound'
 
     def _load(self, path):
@@ -213,8 +213,7 @@ It appears to be:
 
     {1}
 
-Pygame supports only uncompressed WAV files (PCM or ADPCM) and compressed
-Ogg Vorbis files. Try re-encoding the sound file, for example using Audacity:
+Try converting the sound to a 16-bit PCM WAV or Ogg Vorbis file using Audacity.
 
     http://audacityteam.org/
 """.format(path, fmt).strip()) from None

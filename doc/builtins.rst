@@ -231,10 +231,10 @@ to query the size of the image in pixels:
 Sounds
 ''''''
 
-Pygame Zero can load sounds in ``.wav`` and ``.ogg`` formats. WAV is great for
-small sound effects, while OGG is a compressed format that is more suited to
-music. You can find free .ogg and .wav files online that can be used in your
-game.
+Pygame Zero looks for sound effects in WAV (``.wav``), Ogg Vorbis (``.ogg`` or
+``.oga``), MP3 (``.mp3``) and FLAC (``.flac``) files. The formats you can play
+depend on the audio decoders included with your installation of Pygame.
+For short effects, a 16-bit PCM WAV file is a good choice.
 
 We need to ensure a sounds directory is set up. If your project contains the
 following files::
@@ -247,6 +247,10 @@ with this code::
 
     def on_mouse_down():
         sounds.drum.play()
+
+The same code works with ``sounds/drum.mp3`` or ``sounds/drum.flac``. If several
+files share a name, Pygame Zero uses the first extension in the order listed
+above.
 
 Each loaded sound is a Pygame ``Sound``, and has various methods to play and
 stop the sound as well as query its length in seconds:
