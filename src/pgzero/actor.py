@@ -1,4 +1,5 @@
 import pygame
+from numbers import Real
 from math import radians, sin, cos, atan2, degrees, sqrt
 
 from . import game
@@ -21,6 +22,18 @@ ANCHORS = {
         'bottom': 1.0,
     }
 }
+
+
+def _validate_position(name, value):
+    """Return a pair of coordinates or identify the invalid Actor argument."""
+    try:
+        x, y = value
+    except (TypeError, ValueError):
+        pass
+    else:
+        if isinstance(x, Real) and isinstance(y, Real):
+            return x, y
+    raise TypeError("'%s' must be a pair of numbers, got %r" % (name, value))
 
 
 def calculate_anchor(value, dim, total):
@@ -184,16 +197,16 @@ class Actor:
         symbolic_pos_args = {
             k: kwargs[k] for k in kwargs if k in SYMBOLIC_POSITIONS}
 
-        if not pos and not symbolic_pos_args:
+        if pos is None and not symbolic_pos_args:
             # No positional information given, use sensible top-left default
             self.topleft = (0, 0)
-        elif pos and symbolic_pos_args:
+        elif pos is not None and symbolic_pos_args:
             raise TypeError(
                 "'pos' argument cannot be mixed with 'topleft', "
                 "'topright' etc. argument."
             )
-        elif pos:
-            self.pos = pos
+        elif pos is not None:
+            self.pos = _validate_position('pos', pos)
         else:
             self._set_symbolic_pos(symbolic_pos_args)
 
@@ -209,7 +222,7 @@ class Actor:
             )
 
         setter_name, position = symbolic_pos_dict.popitem()
-        setattr(self, setter_name, position)
+        setattr(self, setter_name, _validate_position(setter_name, position))
 
     def _update_transform(self, function):
         if function in self.function_order:
