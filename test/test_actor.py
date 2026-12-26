@@ -67,6 +67,21 @@ class ActorTest(unittest.TestCase):
         a = Actor("alien", bottomright=(500, 500))
         self.assertEqual(a.bottomright, (500, 500))
 
+    def test_invalid_initial_position(self):
+        for name in ('pos', 'topleft', 'center'):
+            for value in (0, 1, (), (0, 1, 2), ([0], [0]), ('x', 'y')):
+                with self.subTest(name=name, value=value):
+                    with self.assertRaises(TypeError) as error:
+                        Actor("alien", **{name: value})
+                    self.assertEqual(
+                        str(error.exception),
+                        "'%s' must be a pair of numbers, got %r" % (name, value)
+                    )
+
+    def test_initial_position_iterable_is_consumed_once(self):
+        a = Actor("alien", pos=iter([1.5, -2]))
+        self.assertEqual(a.pos, (1.5, -2))
+
     def test_setting_absolute_pos_and_relative_raises_typeerror(self):
         with self.assertRaises(TypeError):
             Actor("alien", pos=(0, 0), bottomright=(500, 500))
